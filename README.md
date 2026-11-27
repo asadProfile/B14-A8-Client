@@ -8,10 +8,8 @@ spaces by the hour, request the hours they need, and keep every booking in one
 place. Hosts list their rooms, approve requests and protect their calendars from
 double bookings.
 
-> **Live site:** replace this line with your deployed URL after following the
-> [deployment steps](#deployment) below — for example
-> `https://studiosspace.vercel.app`. The API is deployed separately (Render,
-> Railway or Fly.io) and the client proxies `/api` to it.
+> **Live site:** https://b14-a8-client-one.vercel.app/
+> **API server:** https://b14-a8-server-pqzh.vercel.app/ (proxied via `/api`)
 
 ## Features
 
