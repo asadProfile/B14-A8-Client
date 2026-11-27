@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Building2,
   CalendarCheck,
@@ -41,12 +41,17 @@ export function UserMenu() {
   if (!user) return null;
 
   const clearClose = () => {
-    if (closeTimer.current) clearTimeout(closeTimer.current);
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
   };
   const scheduleClose = () => {
     clearClose();
-    closeTimer.current = setTimeout(() => setOpen(false), 180);
+    closeTimer.current = setTimeout(() => setOpen(false), 220);
   };
+
+  useEffect(() => () => clearClose(), []);
 
   const handleLogout = async () => {
     setSigningOut(true);
@@ -63,15 +68,15 @@ export function UserMenu() {
   };
 
   return (
-    <DropdownMenu open={open} onOpenChange={setOpen}>
+    <DropdownMenu modal={false} open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          onMouseEnter={() => {
+          onPointerEnter={() => {
             clearClose();
             setOpen(true);
           }}
-          onMouseLeave={scheduleClose}
+          onPointerLeave={scheduleClose}
           className="flex items-center gap-2 rounded-full border border-line bg-surface py-1 pl-1 pr-2.5 text-left transition hover:border-accent/40"
           aria-label="Open account menu"
         >
@@ -83,8 +88,9 @@ export function UserMenu() {
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
-        onMouseEnter={clearClose}
-        onMouseLeave={scheduleClose}
+        onPointerEnter={clearClose}
+        onPointerLeave={scheduleClose}
+        onCloseAutoFocus={(event) => event.preventDefault()}
         className="w-[17rem]"
       >
         <div className="flex items-center gap-3 rounded-xl bg-elevated/60 px-3 py-3">
